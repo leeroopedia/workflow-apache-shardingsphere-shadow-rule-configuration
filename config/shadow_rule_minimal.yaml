@@ -1,0 +1,19 @@
+# Minimal Shadow Rule Configuration
+#
+# Demonstrates auto-default behavior:
+# - Single data source is auto-assigned to tables without explicit assignment.
+# - Default algorithm is auto-assigned to tables without explicit algorithms.
+
+dataSources:
+  shadow-ds:
+    productionDataSourceName: production_db
+    shadowDataSourceName: shadow_db
+
+tables:
+  t_user: {}
+
+shadowAlgorithms:
+  hint-algo:
+    type: SQL_HINT
+
+defaultShadowAlgorithmName: hint-algo
